@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
-
-
+// export default {
+//   setup() {
     const count = ref(0);
 
     function increase() {
@@ -11,10 +11,14 @@ import { ref } from 'vue';
       count.value--;
     }
 
-  
+    // return {
+    //   count,
+    //   increase,
+    //   decrease
 
-  
-  
+    // };
+//   },
+// };
 
 </script>
 
@@ -23,8 +27,15 @@ import { ref } from 'vue';
     <h1>Counter</h1>
     <span id="value">{{ count }}</span>
     <div>
-      <button @click="decrease" id="decrease">-</button>
-      <button @click="increase" id="increase">+</button>
+      <!-- x-disabled itu bisa di nyalain dengan mengubah x-=: -->
+      <button @click="decrease" id="decrease"
+        x-disabled="count <= 0"
+       >
+        -
+      </button>
+      <button @click="increase" id="increase" x-disabled="count >= 10">
+        +
+      </button>
     </div>
   </main>
 </template>
